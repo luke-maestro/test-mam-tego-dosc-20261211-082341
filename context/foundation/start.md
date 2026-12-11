@@ -146,3 +146,9 @@ Pytania podważające i odpowiedzi człowieka:
 - nic na teraz; konto do hostingu (Cloudflare) założy pierwsze „Wdrażamy”, nad działającą aplikacją
 
 Gotowa wiadomość po tej liście: `zrób S-01`
+
+## Pytania do właściciela
+
+- zbędne pytania: 0
+- niepełne pytania: 2
+- decyzje z upoważnienia: 0
