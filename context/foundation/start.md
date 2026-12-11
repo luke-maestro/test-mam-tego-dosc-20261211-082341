@@ -65,6 +65,7 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: infrastruktura · pytanie: czy publikować podglądy gałęzi w hostingu (technika): nie, hosting publikuje tylko gałąź główną przez workflow, a podgląd w trakcie budowy ogląda właściciel przez prywatną sieć Tailscale · rekomendacja: nie włączać integracji hostingu z repo ani publikowania innych gałęzi, bo wersja próbna ma publikować tylko po wysłaniu gałęzi głównej · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: szkielet · pytanie: jak uruchomić stronę lokalnie i jak ją sprawdzać (technika): strona z prototypu bez zmian w `public/index.html`, mały serwer plików w Node bez pakietów na PORT (domyślnie 4173) i HOST (domyślnie tylko 127.0.0.1), polecenie sprawdzające z lintem składni, testami Node i skanem sekretów, a testy strony w Playwright (Chromium, 1280×800 i 390×844) jako osobne polecenie · rekomendacja: najmniejszy szkielet bez frameworka i bez biblioteki wyglądu, zgodny z technologią prototypu · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: szkielet · pytanie: czy dodać workflow CI i osobną bibliotekę wyglądu (technika): nie, testy uruchamia autopilot w kontenerze projektu, a wygląd z prototypu to zwykły CSS (sekcja „Wygląd” ma „brak”) · rekomendacja: bez workflow CI w `.github/workflows/` i bez drugiej biblioteki · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: roadmapa · pytanie: jak podzielić pierwszą wersję na kawałki (opis nie ma części „Pierwsza wersja i następne kawałki”): jedna pozycja S-01 z całą pierwszą wersją (wpis biegu, lista z tempem, suma tygodnia, zapis w przeglądarce), bez fundamentów, bez pozycji wdrożenia i bez sprawdzenia wykonalności (wykonalność „niskie”) · rekomendacja: jedna pozycja z opisu, bo między krokami scenariusza nie ma punktu, w którym człowiek musiałby coś obejrzeć, dostarczyć albo zatwierdzić · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -112,5 +113,8 @@ Pytania podważające i odpowiedzi człowieka:
 | technologia | 8847ab6b-1a97-43d0-9af9-95bc4b54f233 | 2026-12-11T08:27:47+00:00 | 68 | claude-sonnet-5-5 | 19 | 8867 | 543090 | 59167 | 69240 | 0.3797 | 67 | 2 | 0 | 0 | 0 | 37556 | 18 | 0 | high |
 | infrastruktura | 78954dbf-4c7a-48b9-8312-7e53bc99b2bb | 2026-12-11T08:29:09+00:00 | 149 | claude-sonnet-5-5 | 99798 | 25949 | 1367067 | 96481 | 103195 | 0.7792 | 176 | 50 | 0 | 0 | 0 | 30313 | 36 | 0 | high |
 | szkielet | f4813346-09f9-48b7-957f-ecc042dc8d74 | 2026-12-11T08:31:45+00:00 | 172 | claude-sonnet-5-5 | 40 | 22218 | 1660197 | 86240 | 96312 | 0.7332 | 157 | 15 | 7 | 6 | 10 | 32123 | 38 | 0 | high |
+| roadmapa | 66e80c39-02be-484b-8c8a-1088fa0c4074 | 2026-12-11T08:34:45+00:00 | 36 | claude-sonnet-5-5 | 13 | 4994 | 321258 | 50547 | 60620 | 0.2843 | 35 | 1 | 0 | 0 | 0 | 33572 | 13 | 0 | high |
 
 ## Pierwszy kawałek
+
+- dziennik-biegow-wersja-1
