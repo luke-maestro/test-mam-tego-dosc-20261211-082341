@@ -102,6 +102,8 @@ Pytania podważające i odpowiedzi człowieka:
 
 ## Zatrzymania autopilota
 
+- czas: 2026-12-11 08:34 · krok: szkielet · powód: odmowa uprawnień: Bash: rm -rf /tmp/klon-dziennik && git clone -q /tmp/przebieg-rozmowy-12da6vtn/grupa-1/projekty/dziennik-biegow /tmp/klon-dziennik && echo cloned · zrobiono: przyjęcie · skutek: krok przyjęty, łańcuch dalej
+
 ## Koszty kroków
 
 | Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
