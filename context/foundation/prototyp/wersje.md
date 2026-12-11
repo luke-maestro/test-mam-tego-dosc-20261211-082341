@@ -1,0 +1,2 @@
+akceptacja opisu: 2026-12-11 08:25:35 +0000
+wersja 1: 2026-12-11 08:27 +0000 · prototyp.html sha256: 3faea972b93b33a02c11966c8ff43f48e9cb14a67f16566937cd2d0f6f6ac8b5
