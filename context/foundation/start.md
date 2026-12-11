@@ -60,6 +60,9 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: prototyp · pytanie: akceptacja prototypu context/foundation/prototyp: Opis „Co zbuduję” dla Dziennika biegów jest zaakceptowany. Prototyp do przeklikania na telefonie: https://claude.ai/artifact/7d2c4e91-3b6a-4f08-9c1e-5a8b2f6d0e47. Czym prototyp różni się od gotowej aplikacji: dane są zmyślone i znikają po odświeżeniu; „dziś” jest na sztywno 11 grudnia 2026; nie ma usuwania ani poprawiania biegu. Gotowe odpowiedzi: „opublikuj” (także zgoda na instalację Node.js i Playwright do testów), „popraw”, „zostaw”. (odpowiedź człowieka: „opublikuj”) · rekomendacja: opublikuj · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie (jak wiersz 3)
 - rodzaj: zakres · krok: prd · pytanie: skala i typ aplikacji w PRD oraz ekrany z prototypu: jedna biegaczka (mała skala, ok. 4 wpisy tygodniowo), aplikacja w przeglądarce, ekran i komunikat błędu z zaakceptowanego prototypu, bez nazwy aplikacji do biegania z opisu (widoczne) · rekomendacja: wziąć skalę z opisu (jedna biegaczka, cztery biegi w tygodniu) i ekran z zaakceptowanego prototypu, nic ponad opis · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: technologia · pytanie: w czym zbudować Dziennik biegów (jedna strona, biegi w przeglądarce telefonu, bez kont, wygląd z zaakceptowanego prototypu): zostać przy zwykłej stronie HTML, CSS i JavaScript z prototypu, bez frameworka, bez biblioteki wyglądu i bez budowania, testy Node (`node --test`) i Playwright 1.65.0 w Chromium w 1280×800 i 390×844 · rekomendacja: zostać przy technologii prototypu, bo pasuje do całej aplikacji i do opisu · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: infrastruktura · pytanie: gdzie ma działać Dziennik biegów w internecie, żeby biegaczka otworzyła go na telefonie (technika): darmowy hosting statycznych stron Cloudflare Workers, publikowany tylko po wysłaniu gałęzi głównej, bez płatnego planu i bez konta potrzebnego do uruchomienia lokalnego · rekomendacja: Cloudflare Workers ze statycznymi plikami, bo jest darmowy, bez limitu żądań do plików, nie przechowuje żadnych biegów i ma wersje z cofaniem · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: infrastruktura · pytanie: kto otwiera aplikację i czy adres produkcji ma być zamknięty logowaniem (widoczne): otwiera ją sama biegaczka na swoim telefonie, a adres produkcji zostaje publiczny bez logowania, bo opis mówi „Bez kont i bez logowania”, a na serwerze nie ma żadnych biegów (zostają w przeglądarce telefonu) · rekomendacja: publiczny adres bez logowania, bez żadnych danych biegaczki po stronie serwera · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: infrastruktura · pytanie: czy publikować podglądy gałęzi w hostingu (technika): nie, hosting publikuje tylko gałąź główną przez workflow, a podgląd w trakcie budowy ogląda właściciel przez prywatną sieć Tailscale · rekomendacja: nie włączać integracji hostingu z repo ani publikowania innych gałęzi, bo wersja próbna ma publikować tylko po wysłaniu gałęzi głównej · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -86,7 +89,10 @@ Pytania podważające i odpowiedzi człowieka:
 
 ## Do decyzji na posiedzeniu
 
-- brak
+- Gdzie aplikacja będzie dostępna w internecie i jakie konto jest do tego potrzebne
+  - Opis: Dziennik biegów uruchomi się i przejdzie testy u Factory bez żadnych kont. Dopiero gdy napiszesz „Wdrażamy”, aplikacja dostanie adres w internecie, który otworzysz na telefonie zaraz po biegu; będzie darmowa, bez logowania, a Twoje biegi i tak zostaną tylko w przeglądarce Twojego telefonu, a nie na tym adresie. Do tego potrzebne będzie jedno darmowe konto w usłudze hostingowej, bez karty płatniczej.
+  - Rekomendacja: założyć darmowe konto Cloudflare przy pierwszym „Wdrażamy” (nic nie zakładam teraz).
+  - Pytanie: czy akceptujesz hosting na darmowym koncie Cloudflare? Gotowa odpowiedź: „Akceptuję hosting na darmowym koncie.”
 
 ## Akceptacja
 
@@ -100,5 +106,6 @@ Pytania podważające i odpowiedzi człowieka:
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | 719fce77-fefe-4e76-be9a-71379914121e | 2026-12-11T08:26:28+00:00 | 69 | claude-sonnet-5-5 | 13 | 9686 | 271348 | 45980 | 54196 | 0.3079 | 68 | 0 | 0 | 0 | 0 | 29274 | 13 | 0 | high |
 | technologia | 8847ab6b-1a97-43d0-9af9-95bc4b54f233 | 2026-12-11T08:27:47+00:00 | 68 | claude-sonnet-5-5 | 19 | 8867 | 543090 | 59167 | 69240 | 0.3797 | 67 | 2 | 0 | 0 | 0 | 37556 | 18 | 0 | high |
+| infrastruktura | 78954dbf-4c7a-48b9-8312-7e53bc99b2bb | 2026-12-11T08:29:09+00:00 | 149 | claude-sonnet-5-5 | 99798 | 25949 | 1367067 | 96481 | 103195 | 0.7792 | 176 | 50 | 0 | 0 | 0 | 30313 | 36 | 0 | high |
 
 ## Pierwszy kawałek
