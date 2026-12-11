@@ -66,6 +66,8 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: szkielet · pytanie: jak uruchomić stronę lokalnie i jak ją sprawdzać (technika): strona z prototypu bez zmian w `public/index.html`, mały serwer plików w Node bez pakietów na PORT (domyślnie 4173) i HOST (domyślnie tylko 127.0.0.1), polecenie sprawdzające z lintem składni, testami Node i skanem sekretów, a testy strony w Playwright (Chromium, 1280×800 i 390×844) jako osobne polecenie · rekomendacja: najmniejszy szkielet bez frameworka i bez biblioteki wyglądu, zgodny z technologią prototypu · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: szkielet · pytanie: czy dodać workflow CI i osobną bibliotekę wyglądu (technika): nie, testy uruchamia autopilot w kontenerze projektu, a wygląd z prototypu to zwykły CSS (sekcja „Wygląd” ma „brak”) · rekomendacja: bez workflow CI w `.github/workflows/` i bez drugiej biblioteki · wybór: rekomendacja · rozstrzygnął: agent
 - rodzaj: zakres · krok: roadmapa · pytanie: jak podzielić pierwszą wersję na kawałki (opis nie ma części „Pierwsza wersja i następne kawałki”): jedna pozycja S-01 z całą pierwszą wersją (wpis biegu, lista z tempem, suma tygodnia, zapis w przeglądarce), bez fundamentów, bez pozycji wdrożenia i bez sprawdzenia wykonalności (wykonalność „niskie”) · rekomendacja: jedna pozycja z opisu, bo między krokami scenariusza nie ma punktu, w którym człowiek musiałby coś obejrzeć, dostarczyć albo zatwierdzić · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: plan-testow · pytanie: jakie źródła i zakres skanu przyjąć do planu testów (technika): PRD, roadmapa, opis „Co zbuduję”, zaakceptowany prototyp, technologia i szkielet testów; gorących katalogów do skanu nie ma, bo projekt ma tylko szkielet i jeden kawałek · rekomendacja: czytać tylko te źródła i nie skanować historii kodu · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: zakres · krok: plan-testow · pytanie: jakie ryzyka objąć planem testów i czy zaakceptować szkic (wywiad i Accept): 7 ryzyk dla S-01 (suma tygodnia, „dziś” i strefa czasu, trwałość zapisu, tempo, walidacja pól, układ w 1280×800 i 390×844 z porównaniem do prototypu, wyjście danych poza przeglądarkę), bez nowych funkcji ponad opis · rekomendacja: zaakceptować szkic, bo każde ryzyko wynika z PRD, opisu albo prototypu · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
@@ -81,6 +83,15 @@ Pytania podważające i odpowiedzi człowieka:
 - usługi, które muszą działać: żadna (aplikacja jest bez bazy, bez kont i bez usług z zewnątrz) · wynik: spełnione
 - pamięć: `free -m` → 7935 MB razem, 5584 MB wolne (Chromium potrzebuje ok. 1 GB) · wynik: spełnione
 - dysk: `df -h` → 65 GB wolne (potrzeba poniżej 1 GB na pakiety i przeglądarkę) · wynik: spełnione
+
+## Programy kroków
+
+- git, git --version, działa
+- python3, python3 --version, działa
+- gitleaks, gitleaks git --redact --no-banner ., działa
+- npm, npm run verify, działa
+- node, npm test, działa
+- playwright, npx playwright test, działa
 
 ## Sprawdzalność scenariusza
 
@@ -114,6 +125,7 @@ Pytania podważające i odpowiedzi człowieka:
 | infrastruktura | 78954dbf-4c7a-48b9-8312-7e53bc99b2bb | 2026-12-11T08:29:09+00:00 | 149 | claude-sonnet-5-5 | 99798 | 25949 | 1367067 | 96481 | 103195 | 0.7792 | 176 | 50 | 0 | 0 | 0 | 30313 | 36 | 0 | high |
 | szkielet | f4813346-09f9-48b7-957f-ecc042dc8d74 | 2026-12-11T08:31:45+00:00 | 172 | claude-sonnet-5-5 | 40 | 22218 | 1660197 | 86240 | 96312 | 0.7332 | 157 | 15 | 7 | 6 | 10 | 32123 | 38 | 0 | high |
 | roadmapa | 66e80c39-02be-484b-8c8a-1088fa0c4074 | 2026-12-11T08:34:45+00:00 | 36 | claude-sonnet-5-5 | 13 | 4994 | 321258 | 50547 | 60620 | 0.2843 | 35 | 1 | 0 | 0 | 0 | 33572 | 13 | 0 | high |
+| plan-testow | 44831fd3-697d-4920-bfb8-c37df1824b30 | 2026-12-11T08:35:29+00:00 | 113 | claude-sonnet-5-5 | 21 | 14369 | 591288 | 54113 | 64185 | 0.4193 | 108 | 17 | 3 | 3 | 5 | 29000 | 31 | 0 | high |
 
 ## Pierwszy kawałek
 
