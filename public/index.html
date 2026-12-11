@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dziennik biegów (prototyp)</title>
+<style>
+  :root { --bg:#121214; --card:#1d1d21; --text:#f2f2f3; --muted:#9a9aa3; --accent:#fc4c02; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width:480px; margin:0 auto; padding:16px; }
+  h1 { font-size:18px; font-weight:600; color:var(--muted); margin:8px 0 16px; letter-spacing:.04em; text-transform:uppercase; }
+  .card { background:var(--card); border-radius:14px; padding:16px; margin-bottom:16px; }
+  .label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+  .big { font-size:56px; font-weight:800; line-height:1.05; }
+  .big small { font-size:20px; font-weight:600; color:var(--muted); }
+  .row { display:flex; gap:10px; }
+  .row > div { flex:1; }
+  label { display:block; font-size:12px; color:var(--muted); margin:10px 0 4px; }
+  input { width:100%; font-size:22px; padding:12px; border-radius:10px; border:1px solid #33333a; background:#101012; color:var(--text); }
+  button { width:100%; margin-top:16px; font-size:20px; font-weight:700; padding:14px; border:0; border-radius:12px; background:var(--accent); color:#fff; }
+  .err { color:#ff6b6b; font-size:14px; min-height:18px; margin-top:8px; }
+  ul { list-style:none; margin:0; padding:0; }
+  li { display:flex; justify-content:space-between; align-items:baseline; padding:12px 0; border-top:1px solid #2a2a30; }
+  li:first-child { border-top:0; }
+  .pace { font-size:28px; font-weight:800; }
+  .meta { color:var(--muted); font-size:14px; }
+  .note { font-size:12px; color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Dziennik biegów</h1>
+
+  <section class="card" aria-label="Suma tygodnia">
+    <div class="label">Ten tydzień (pon–niedz)</div>
+    <div class="big" id="week">0 <small>km</small></div>
+    <div class="meta" id="weekmeta"></div>
+  </section>
+
+  <form class="card" id="form" novalidate>
+    <div class="label">Nowy bieg</div>
+    <label for="date">Data</label>
+    <input id="date" type="date">
+    <div class="row">
+      <div><label for="dist">Dystans (km)</label><input id="dist" inputmode="decimal" placeholder="5,2"></div>
+      <div><label for="time">Czas (mm:ss)</label><input id="time" inputmode="numeric" placeholder="28:36"></div>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+    <button type="submit">Zapisz bieg</button>
+  </form>
+
+  <section class="card" aria-label="Lista biegów">
+    <div class="label">Biegi</div>
+    <ul id="list"></ul>
+  </section>
+
+  <p class="note">Prototyp: dane są zmyślone i znikają po odświeżeniu strony.</p>
+</main>
+<script>
+  // Zmyślone dane, tylko w pamięci strony.
+  var runs = [
+    { date: '2026-12-08', km: 8, sec: 2400 },
+    { date: '2026-12-05', km: 6.4, sec: 2016 },
+    { date: '2026-12-03', km: 10, sec: 3270 }
+  ];
+  var TODAY = '2026-12-11';
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtKm(x) { return String(Math.round(x * 100) / 100).replace('.', ','); }
+  function pace(km, sec) {
+    var p = Math.round(sec / km);
+    return Math.floor(p / 60) + ':' + pad(p % 60);
+  }
+  function mondayOf(iso) {
+    var d = new Date(iso + 'T00:00:00Z');
+    var wd = (d.getUTCDay() + 6) % 7;
+    d.setUTCDate(d.getUTCDate() - wd);
+    return d.toISOString().slice(0, 10);
+  }
+  function render() {
+    runs.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var ul = document.getElementById('list');
+    ul.innerHTML = '';
+    runs.forEach(function (r) {
+      var li = document.createElement('li');
+      li.innerHTML = '<div><div class="pace">' + pace(r.km, r.sec) + ' <small class="meta">min/km</small></div>' +
+        '<div class="meta">' + r.date + ' · ' + fmtKm(r.km) + ' km · ' + Math.floor(r.sec / 60) + ':' + pad(r.sec % 60) + '</div></div>';
+      ul.appendChild(li);
+    });
+    var mon = mondayOf(TODAY), total = 0, n = 0;
+    runs.forEach(function (r) { if (mondayOf(r.date) === mon) { total += r.km; n++; } });
+    document.getElementById('week').innerHTML = fmtKm(total) + ' <small>km</small>';
+    document.getElementById('weekmeta').textContent = n + ' ' + (n === 1 ? 'bieg' : 'biegi') + ' w tym tygodniu';
+  }
+  document.getElementById('date').value = TODAY;
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = document.getElementById('err');
+    var date = document.getElementById('date').value;
+    var km = parseFloat(document.getElementById('dist').value.replace(',', '.'));
+    var m = /^(\d+):([0-5]\d)$/.exec(document.getElementById('time').value.trim());
+    if (!date || !(km > 0) || !m) { err.textContent = 'Wpisz datę, dystans (np. 5,2) i czas (np. 28:36).'; return; }
+    err.textContent = '';
+    runs.push({ date: date, km: km, sec: parseInt(m[1], 10) * 60 + parseInt(m[2], 10) });
+    document.getElementById('dist').value = '';
+    document.getElementById('time').value = '';
+    render();
+  });
+  render();
+</script>
+</body>
+</html>
