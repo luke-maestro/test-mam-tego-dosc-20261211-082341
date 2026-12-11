@@ -131,3 +131,18 @@ Pytania podważające i odpowiedzi człowieka:
 ## Pierwszy kawałek
 
 - dziennik-biegow-wersja-1
+
+## Lista końcowa
+
+1. Technologia: jedna zwykła strona w HTML, CSS i JavaScript, bez frameworka i bez budowania; biegi zostają w przeglądarce telefonu.
+2. Uruchomienie lokalne: `npm start`. Sprawdzenie projektu (`npm run verify`) w kontenerze projektu: kod 0, bez wycieków sekretów.
+3. Roadmapa: jeden kawałek, S-01 (dziennik-biegow-wersja-1), czyli cała pierwsza wersja. Polecany pierwszy kawałek: S-01.
+4. Scenariusz pierwszej wersji: (1) biegaczka wpisuje 5,2 km w 28:36 i widzi na liście tempo 5:30 min/km; (2) po wpisaniu biegów 5,2, 8 i 10,3 km z jednego tygodnia widzi sumę tygodnia 23,5 km.
+5. Rozstrzygnął agent (10): skala i ekran z prototypu; zwykła strona bez frameworka; darmowy hosting statycznych stron Cloudflare Workers; adres produkcji publiczny bez logowania; brak podglądów gałęzi w hostingu; polecenie lokalne i sprawdzające; brak CI i biblioteki wyglądu; jeden kawałek roadmapy; zakres i ryzyka planu testów (7 ryzyk).
+6. Czas i koszt kroków: sześć kroków z kosztami (prd, technologia, infrastruktura, szkielet, roadmapa, plan-testow), razem ok. 1,6 min czasu agentów pracy modelu na krok, łącznie ok. 3,0 USD; pełne wartości w `## Koszty kroków`.
+7. Repo na GitHubie: https://github.com/luke-maestro/test-mam-tego-dosc-20261211-082341
+
+Żeby cała roadmapa poszła bez ciebie, przygotuj:
+- nic na teraz; konto do hostingu (Cloudflare) założy pierwsze „Wdrażamy”, nad działającą aplikacją
+
+Gotowa wiadomość po tej liście: `zrób S-01`
