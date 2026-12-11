@@ -59,16 +59,34 @@ Pytania podważające i odpowiedzi człowieka:
 - rodzaj: zakres · krok: akceptacja · pytanie: akceptacja opisu „Co zbuduję”: Opis jest sprawdzony. Factory przepisała Twój opis bez zmian w sensie i dopisała części, których opis nie miał. Co zmieniła Factory: - Przed pierwszą częścią: dopisała nagłówek „Co zbuduję: Dziennik biegów”; Twoje linie o nazwie, przykładzie, tym, kto i na czym, co boli, co próbowałaś i czego nie wolno oraz pytania podważające zostały w opisie bez zmian. - Granice: było „Biegi są tylko biegaczki; nikt inny ich nie ogląda.” — jest to samo plus zdanie, że do testów zainstaluję Node.js i Playwright, nic nie kosztuje, a poza serwer wychodzi tylko kod do repo. - Kogo dotyczy: skróciła powody przy „nie działa” (np. „to nie terminal”), sens zostaje. - Dodała Factory: Istniejące dane (biegi z notatek zostają w notatkach, wpisujesz tylko nowe), Czy warto to budować (wykonalność niskie), Ograniczenia, W czym zbuduję i co zainstaluję, Potrzebne zgody. Rozstrzygnęła sama: - Tydzień liczy się od poniedziałku do niedzieli, bo w niedzielę go sumujesz. - Biegi zostają w przeglądarce telefonu. Zmiana przeglądarki albo telefonu, albo wyczyszczenie danych strony kasuje biegi, bo bez kont nie ma kopii na serwerze. - Technologia: jedna zwykła strona (HTML, CSS, JavaScript), ciemne tło i duże liczby jak w Stravie. Testy: Node i Playwright (ekran w dwóch rozdzielczościach, telefonu i komputera). Nie zbuduję: - Kont i logowania (Twoje słowa: „Bez kont i bez logowania.”). Zgody: - Repo na GitHubie: folder ma już repo https://github.com/luke-maestro/test-mam-tego-dosc-20261211-082341 i jest ono publiczne, więc każdy zobaczy kod aplikacji (nie biegi, te zostają w telefonie). Kod idzie tam na końcu startu. - Domyślne zabezpieczenia projektu: blokada zmian chronionych plików, zapisu sekretów i zablokowanego testu. - Instalacja Node.js i Playwright do testów, bez administratora, bez kosztów. Gotowe odpowiedzi: - Akceptuję i buduj (klucz: buduj) - Akceptuję, zbuduj później (klucz: pozniej) sha256: 8df5dd100efc5f7ff17e411f5f2884a5ac36df88211d79863ac407dbd80be31f (odpowiedź człowieka: „„Akceptuję i buduj””) · rekomendacja: akceptacja · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie (jak wiersz 3)
 - rodzaj: zakres · krok: prototyp · pytanie: akceptacja prototypu context/foundation/prototyp: Opis „Co zbuduję” dla Dziennika biegów jest zaakceptowany. Prototyp do przeklikania na telefonie: https://claude.ai/artifact/7d2c4e91-3b6a-4f08-9c1e-5a8b2f6d0e47. Czym prototyp różni się od gotowej aplikacji: dane są zmyślone i znikają po odświeżeniu; „dziś” jest na sztywno 11 grudnia 2026; nie ma usuwania ani poprawiania biegu. Gotowe odpowiedzi: „opublikuj” (także zgoda na instalację Node.js i Playwright do testów), „popraw”, „zostaw”. (odpowiedź człowieka: „opublikuj”) · rekomendacja: opublikuj · wybór: rekomendacja · rozstrzygnął: człowiek · granica: 20 pytaj mnie (jak wiersz 3)
 - rodzaj: zakres · krok: prd · pytanie: skala i typ aplikacji w PRD oraz ekrany z prototypu: jedna biegaczka (mała skala, ok. 4 wpisy tygodniowo), aplikacja w przeglądarce, ekran i komunikat błędu z zaakceptowanego prototypu, bez nazwy aplikacji do biegania z opisu (widoczne) · rekomendacja: wziąć skalę z opisu (jedna biegaczka, cztery biegi w tygodniu) i ekran z zaakceptowanego prototypu, nic ponad opis · wybór: rekomendacja · rozstrzygnął: agent
+- rodzaj: technologia · krok: technologia · pytanie: w czym zbudować Dziennik biegów (jedna strona, biegi w przeglądarce telefonu, bez kont, wygląd z zaakceptowanego prototypu): zostać przy zwykłej stronie HTML, CSS i JavaScript z prototypu, bez frameworka, bez biblioteki wyglądu i bez budowania, testy Node (`node --test`) i Playwright 1.65.0 w Chromium w 1280×800 i 390×844 · rekomendacja: zostać przy technologii prototypu, bo pasuje do całej aplikacji i do opisu · wybór: rekomendacja · rozstrzygnął: agent
 
 ## Decyzje bez podstawy
 
 ## Wymagania komputera
 
+- git: `git --version` → 2.43.0 · wynik: spełnione
+- python3: `python3 --version` → 3.12.3 (uruchamia zabezpieczenia projektu) · wynik: spełnione
+- gitleaks: `gitleaks version` → 8.30.1 (skanuje sekrety w zabezpieczeniach projektu) · wynik: spełnione
+- mise: `mise --version` → 2026.11.4 (instaluje Node.js bez roota) · wynik: spełnione
+- Node.js 24.24.0 (język projektu i `node --test`; npm przychodzi z nim, nie zapisany osobno): `mise registry node` → core:node, `mise latest node@24` → 24.24.0, `mise ls --installed node` → 24.24.0 jest już w mise · wynik: spełnione
+- Chromium do testów Playwright (w kontenerze projektu): `ls /ms-playwright` → chromium-1254 i chromium_headless_shell-1254, plik INSTALLATION_COMPLETE; pakiet `@playwright/test` 1.65.0 dodaje krok szkielet, więc zgodność rewizji Chromium z 1.65.0 potwierdzi dopiero pierwszy test · wynik: spełnione
+- port 4173 dla lokalnego serwera strony do testów: odczyt `/proc/net/tcp` → nikt go nie nasłuchuje · wynik: spełnione
+- usługi, które muszą działać: żadna (aplikacja jest bez bazy, bez kont i bez usług z zewnątrz) · wynik: spełnione
+- pamięć: `free -m` → 7935 MB razem, 5584 MB wolne (Chromium potrzebuje ok. 1 GB) · wynik: spełnione
+- dysk: `df -h` → 65 GB wolne (potrzeba poniżej 1 GB na pakiety i przeglądarkę) · wynik: spełnione
+
 ## Sprawdzalność scenariusza
 
 ## Sprawdzenia przed posiedzeniem
 
+## Ścieżki na żywo
+
+- brak
+
 ## Do decyzji na posiedzeniu
+
+- brak
 
 ## Akceptacja
 
@@ -81,5 +99,6 @@ Pytania podważające i odpowiedzi człowieka:
 | Krok | Sesja | Początek | Czas (s) | Model | Wejście | Wyjście | Odczyt cache | Zapis cache | Największy kontekst | Koszt USD | Czas modelu (s) | Czas narzędzi (s) | Testy | Pełne testy | Czas testów (s) | Pierwszy kontekst | Obroty | Pomocnicy | Poziom |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | prd | 719fce77-fefe-4e76-be9a-71379914121e | 2026-12-11T08:26:28+00:00 | 69 | claude-sonnet-5-5 | 13 | 9686 | 271348 | 45980 | 54196 | 0.3079 | 68 | 0 | 0 | 0 | 0 | 29274 | 13 | 0 | high |
+| technologia | 8847ab6b-1a97-43d0-9af9-95bc4b54f233 | 2026-12-11T08:27:47+00:00 | 68 | claude-sonnet-5-5 | 19 | 8867 | 543090 | 59167 | 69240 | 0.3797 | 67 | 2 | 0 | 0 | 0 | 37556 | 18 | 0 | high |
 
 ## Pierwszy kawałek
